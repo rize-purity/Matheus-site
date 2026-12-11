@@ -149,16 +149,24 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .about-lines p.dim{color:var(--muted)}
 .signboard{background:var(--surface);border:2px solid var(--lime);border-radius:14px;padding:34px 34px 26px;
   position:relative;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.signboard::after{content:"";position:absolute;left:12%;right:12%;bottom:-46px;height:46px;
-  background:linear-gradient(90deg,var(--lime) 0 10px,transparent 10px calc(100% - 10px),var(--lime) calc(100% - 10px));
-  opacity:.85}
+.signboard::after{content:"";position:absolute;left:12%;right:12%;bottom:-122px;height:122px;z-index:-1;
+  background-image:
+    linear-gradient(90deg,#5f7d0c 0,#9dc41f 28%,#eaff8a 48%,#c6f135 62%,#7ea315 100%),
+    linear-gradient(90deg,#5f7d0c 0,#9dc41f 28%,#eaff8a 48%,#c6f135 62%,#7ea315 100%);
+  background-size:16px 100%,16px 100%;background-position:left top,right top;background-repeat:no-repeat;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.signboard::before{content:"";position:absolute;left:12%;right:12%;bottom:-134px;height:26px;z-index:-1;
+  background-image:
+    radial-gradient(closest-side,rgba(0,0,0,.55),transparent),
+    radial-gradient(closest-side,rgba(0,0,0,.55),transparent);
+  background-size:72px 26px,72px 26px;background-position:left center,right center;background-repeat:no-repeat}
 .signboard h3{font-size:clamp(36px,4.6vw,54px);font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.02em}
 .signboard h3 span{color:var(--lime);display:block}
 .signboard dl{margin-top:24px}
 .signboard .row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
 .signboard dt{color:var(--muted);font-size:13.5px}
 .signboard dd{font-size:15px;line-height:1.5;font-weight:700}
-@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.signboard{margin-bottom:40px}}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.signboard{margin-bottom:40px}.signboard::after{bottom:-162px;height:162px}.signboard::before{bottom:-174px}}
 
 /* Projetos */
 .band{background:var(--lime);color:#0A0A0B;margin-top:90px;padding:54px 0 0}
