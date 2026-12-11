@@ -85,7 +85,9 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .character::after{content:"";position:absolute;left:6%;right:6%;bottom:2%;height:34px;border-radius:50%;
   background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
 .character img{height:min(560px,58vw);width:auto;position:relative;
-  animation:floaty 5.5s ease-in-out infinite}
+  animation:floaty 5.5s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 82%,transparent 99%)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .hero-side{display:flex;flex-direction:column;gap:18px;align-items:flex-end;padding-bottom:6px}
 .featured{width:min(330px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
