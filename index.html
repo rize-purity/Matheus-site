@@ -1,1 +1,757 @@
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Matheus — Sites e vídeos que vendem</title>
+<meta name="description" content="Portfólio do Matheus: criação de sites, landing pages, vídeos motion graphics e Reels para empresas locais.">
+<style>
+:root{
+  --bg:#0A0A0B; --surface:#16181D; --surface2:#1D2027;
+  --lime:#C6F135; --lime-dark:#9DC41F;
+  --text:#F5F5F0; --muted:#A7ABB3; --line:rgba(245,245,240,.13);
+  --radius:20px; --header-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+section{scroll-margin-top:calc(var(--header-h) + 10px)}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+::selection{background:var(--lime);color:#0A0A0B}
+header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
+  background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
+.nav{height:100%;display:flex;align-items:center;gap:18px}
+.nav .links{display:flex;gap:26px;flex:1}
+.nav .links.right{justify-content:flex-end}
+.nav a.link{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  padding:10px 2px;transition:color .25s;white-space:nowrap}
+.nav a.link:hover,.nav a.link.active{color:var(--lime)}
+.logo{font-size:22px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding:8px 4px}
+.logo span{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;
+  font-size:14px;padding:11px 18px;border:1px solid var(--line);background:transparent;color:var(--text);
+  transition:transform .25s,background .25s,color .25s,border-color .25s;min-height:44px}
+.btn .arr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--lime);color:#0A0A0B;transition:transform .25s}
+.arr svg{width:13px;height:13px;display:block}
+.btn:hover{border-color:var(--lime);transform:translateY(-2px)}
+.btn:hover .arr{transform:rotate(45deg)}
+.btn.solid{background:var(--lime);color:#0A0A0B;border-color:var(--lime)}
+.btn.solid .arr{background:#0A0A0B;color:var(--lime)}
+.btn.solid:hover{background:#d6ff4d}
+.btn.small{padding:8px 8px 8px 16px;font-size:13px;min-height:40px}
+@media(max-width:860px){
+  .nav{gap:8px}
+  .nav .links.left{display:none}
+  .nav .links{gap:14px}
+  .nav a.link{font-size:11px;letter-spacing:.08em}
+  .logo{font-size:18px}
+  .btn.small{padding:7px 7px 7px 13px;font-size:12px}
+  .btn.small .arr{width:22px;height:22px}
+}
+@media(max-width:430px){ .nav a.link.hide-s{display:none} }
+.hero{position:relative;padding-top:calc(var(--header-h) + 26px);overflow:hidden;
+  background:radial-gradient(900px 520px at 50% 38%,rgba(198,241,53,.10),transparent 62%),var(--bg)}
+.hero-giant{position:relative;z-index:1;text-align:center;line-height:.86;user-select:none}
+.hero-giant .l1{font-size:clamp(64px,16.5vw,228px);font-weight:900;letter-spacing:-.035em;color:var(--lime);text-transform:uppercase}
+.hero-giant .l2{font-size:clamp(38px,10.2vw,142px);font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:var(--text)}
+.hero-giant .l2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--text)}
+.hero-stage{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;
+  gap:24px;margin-top:clamp(-70px,-4vw,-24px);padding-bottom:34px}
+.hero-copy{max-width:380px;padding-bottom:26px}
+.tags{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:2}
+.tags b{color:var(--lime);font-weight:900}
+.hero-copy h1{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 12px}
+.hero-copy h1 .hl{color:var(--lime)}
+.hero-copy p{color:var(--muted);font-size:16px;line-height:1.6}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.character{position:relative;justify-self:center}
+.character::before{content:"";position:absolute;inset:auto 6% 2% 6%;height:34px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(198,241,53,.35),transparent);filter:blur(10px)}
+.character img{height:min(560px,58vw);width:auto;position:relative;
+  filter:drop-shadow(0 24px 44px rgba(0,0,0,.65));animation:floaty 5.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero-side{display:flex;flex-direction:column;gap:18px;align-items:flex-end;padding-bottom:6px}
+.featured{width:min(330px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .3s,border-color .3s}
+.featured:hover{transform:translateY(-4px) rotate(-.5deg);border-color:rgba(198,241,53,.55)}
+.featured img{aspect-ratio:16/9.4;object-fit:cover;width:100%}
+.featured .f-body{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:13.5px}
+.featured .f-body b{display:block;font-size:14.5px}
+.featured .f-body small{color:var(--muted)}
+.featured .arr{margin-left:auto;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;
+  background:var(--lime);color:#0A0A0B}
+.featured .arr svg{width:15px;height:15px}
+.letter-mini{width:min(330px,100%);background:var(--text);color:#14151A;border-radius:6px;padding:20px 22px;
+  transform:rotate(-1.6deg);box-shadow:0 22px 44px rgba(0,0,0,.5);position:relative}
+.letter-mini .to{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6B6F76}
+.letter-mini .stamp{position:absolute;top:14px;right:16px;width:58px;height:58px;border:1.6px solid var(--lime-dark);
+  border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8px;font-weight:900;
+  letter-spacing:.14em;color:var(--lime-dark);transform:rotate(10deg);line-height:1.5;padding:6px}
+.letter-mini p{font-size:19px;line-height:1.45;margin-top:14px;min-height:82px}
+.letter-mini .cursor{display:inline-block;width:9px;height:19px;background:var(--lime-dark);vertical-align:-3px;
+  margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.letter-mini .sign{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6B6F76;margin-top:8px}
+@media(max-width:980px){
+  .hero-giant .l2{font-size:clamp(34px,11.5vw,64px)}
+  .hero-stage{grid-template-columns:1fr;margin-top:6px;gap:8px}
+  .character{order:-1}
+  .character img{height:min(360px,88vw)}
+  .hero-copy{max-width:560px;margin-inline:auto;text-align:center;padding-bottom:6px}
+  .hero-ctas{justify-content:center}
+  .hero-side{align-items:center}
+  .featured,.letter-mini{width:min(420px,100%)}
+}
+.marquee{background:var(--lime);color:#0A0A0B;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
+.marquee .track{display:flex;gap:0;width:max-content;will-change:transform}
+.marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:0 18px;white-space:nowrap}
+.marquee span::after{content:"";display:inline-block;width:7px;height:7px;background:#0A0A0B;
+  transform:rotate(45deg);margin-left:36px;vertical-align:2px}
+.section{padding:96px 0 30px}
+.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.sec-num{font-size:14px;font-weight:900;color:var(--lime);letter-spacing:.2em}
+.sec-head h2{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.03em;line-height:1.02;text-transform:uppercase;font-weight:900}
+.sec-head h2 .thin{color:transparent;-webkit-text-stroke:1.6px var(--text)}
+.sec-sub{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:640px;margin-bottom:44px}
+.reveal{transform:translateY(18px);transition:transform .7s ease}
+.reveal.in{transform:none}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.about-lines p{font-size:clamp(23px,3vw,34px);font-weight:700;line-height:1.28;letter-spacing:-.015em;margin-bottom:26px}
+.about-lines p .hl{color:var(--lime)}
+.about-lines p.dim{color:var(--muted)}
+.signboard{background:var(--surface);border:2px solid var(--lime);border-radius:14px;padding:34px 34px 26px;
+  position:relative;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.signboard::after{content:"";position:absolute;left:12%;right:12%;bottom:-46px;height:46px;
+  background:linear-gradient(90deg,var(--lime) 0 10px,transparent 10px calc(100% - 10px),var(--lime) calc(100% - 10px));
+  opacity:.85}
+.signboard h3{font-size:clamp(36px,4.6vw,54px);font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.02em}
+.signboard h3 span{color:var(--lime);display:block}
+.signboard dl{margin-top:24px}
+.signboard .row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:15px 0;border-top:1px solid var(--line)}
+.signboard dt{color:var(--muted);font-size:13.5px}
+.signboard dd{font-size:15px;line-height:1.5;font-weight:700}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.signboard{margin-bottom:40px}}
+.band{background:var(--lime);color:#0A0A0B;margin-top:90px;padding:54px 0 0}
+.band .sec-num{color:#0A0A0B;opacity:.65}
+.band h2{color:#0A0A0B}
+.band h2 .thin{-webkit-text-stroke:1.6px #0A0A0B}
+.band .sec-sub{color:rgba(10,10,11,.72)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding-bottom:70px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .3s,border-color .3s;color:var(--text)}
+.card:hover{transform:translateY(-5px);border-color:rgba(198,241,53,.6)}
+.browser{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surface2)}
+.browser i{width:10px;height:10px;border-radius:50%;background:#3A3E47}
+.browser i:first-child{background:var(--lime)}
+.browser .url{margin:0 auto;background:rgba(245,245,240,.08);color:var(--muted);font-size:12px;
+  padding:5px 22px;border-radius:999px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .thumb{aspect-ratio:16/9.6;object-fit:cover;width:100%}
+.card .thumb-link{display:block}
+.card video.thumb-video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.card .reels-frame{background:radial-gradient(420px 320px at 50% 42%,rgba(198,241,53,.14),transparent 70%),#0D0E11;
+  display:flex;justify-content:center;padding:22px 0}
+.card .reels-frame video{display:block;height:min(460px,128vw);aspect-ratio:9/16;object-fit:cover;background:#000;
+  border-radius:22px;border:1px solid rgba(245,245,240,.22);box-shadow:0 24px 48px rgba(0,0,0,.55)}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.card-actions .btn{margin-top:0;padding:10px 10px 10px 16px;font-size:13.5px}
+.card-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-size:clamp(23px,2.6vw,31px);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.05}
+.card .cat{color:var(--lime);font-weight:700;font-size:14px}
+.card p{color:var(--muted);line-height:1.62;font-size:15.5px;flex:1}
+.card .btn{align-self:flex-start;margin-top:8px}
+.card.next{background:transparent;border:1.6px dashed rgba(10,10,11,.45);align-items:flex-start;justify-content:center;
+  padding:36px 32px;gap:14px;min-height:320px;color:#0A0A0B}
+.card.next p{color:rgba(10,10,11,.75)}
+.card.next .btn.solid{background:#0A0A0B;color:var(--lime);border-color:#0A0A0B}
+.card.next .btn.solid .arr{background:var(--lime);color:#0A0A0B}
+.card.next .plus{font-size:54px;font-weight:900;color:#0A0A0B;line-height:1}
+.card.next h3{font-size:clamp(26px,3vw,36px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.card.next p{flex:none}
+@media(max-width:820px){.projects{grid-template-columns:1fr}}
+.gallery{overflow:hidden;padding:8px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.gallery .track{display:flex;gap:18px;width:max-content;will-change:transform}
+.gallery figure{width:340px;flex:none}
+.gallery img{height:212px;width:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.gallery figcaption{font-size:13px;color:var(--muted);margin-top:9px;letter-spacing:.04em;line-height:1.45}
+@media(max-width:640px){.gallery figure{width:262px}.gallery img{height:166px}}
+.skills-board{position:relative;height:340px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);overflow:hidden;margin-bottom:56px;
+  background-image:radial-gradient(rgba(245,245,240,.14) 1.4px,transparent 1.4px);background-size:26px 26px}
+.skills-board .hint{position:absolute;right:18px;bottom:14px;font-size:12px;color:var(--muted);letter-spacing:.06em;
+  display:flex;align-items:center;gap:6px}
+.skills-board .hint svg{width:13px;height:13px;color:var(--lime)}
+.sec-num svg{width:18px;height:18px;display:block}
+.chip{position:absolute;padding:11px 18px;border-radius:999px;font-weight:900;font-size:14.5px;white-space:nowrap;
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,.4);
+  transition:box-shadow .2s;min-height:44px;display:flex;align-items:center}
+.chip:active{cursor:grabbing;box-shadow:0 18px 34px rgba(0,0,0,.55)}
+.chip.lime{background:var(--lime);color:#0A0A0B}
+.chip.dark{background:var(--surface2);color:var(--text);border:1px solid rgba(245,245,240,.28)}
+.chip.light{background:var(--text);color:#0A0A0B}
+.service{display:grid;grid-template-columns:84px 1fr 1.1fr auto;gap:26px;align-items:center;
+  padding:34px 6px;border-top:1px solid var(--line);transition:background .3s,padding .3s}
+.service:last-child{border-bottom:1px solid var(--line)}
+.service:hover{background:rgba(198,241,53,.045)}
+.service .n{font-size:15px;font-weight:900;color:var(--lime);letter-spacing:.16em}
+.service h3{font-size:clamp(22px,3vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.1}
+.service p{color:var(--muted);line-height:1.62;font-size:15.5px}
+.service .deliv{font-size:13px;color:var(--muted);line-height:1.9;text-align:right}
+.service .deliv b{color:var(--text)}
+@media(max-width:900px){
+  .service{grid-template-columns:52px 1fr;gap:14px 18px}
+  .service p{grid-column:2}
+  .service .deliv{grid-column:2;text-align:left}
+  .skills-board{height:400px}
+  .chip{font-size:12px;padding:9px 13px;min-height:38px}
+}
+.timeline{position:relative;margin-left:8px;padding-left:44px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--lime),rgba(198,241,53,.12))}
+.step{position:relative;padding:0 0 44px}
+.step:last-child{padding-bottom:6px}
+.step::before{content:"";position:absolute;left:-44px;top:5px;width:20px;height:20px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--lime)}
+.step .n{font-size:12.5px;font-weight:900;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
+.step h3{font-size:clamp(23px,3vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;margin:7px 0 9px}
+.step p{color:var(--muted);line-height:1.65;max-width:620px;font-size:16px}
+.contact{padding-bottom:110px}
+.letter{background:var(--text);color:#14151A;border-radius:8px;padding:clamp(28px,5vw,56px);
+  transform:rotate(-.8deg);box-shadow:0 34px 70px rgba(0,0,0,.55);position:relative;max-width:880px;margin-inline:auto}
+.letter .stamp{position:absolute;top:26px;right:28px;width:86px;height:86px;border:2px solid var(--lime-dark);
+  border-radius:50%;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;
+  letter-spacing:.16em;color:var(--lime-dark);transform:rotate(10deg);line-height:1.6;padding:10px}
+.letter .to{display:block;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  color:#6B6F76;line-height:1.7;padding-right:112px}
+.letter h2{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:16px 0 8px;max-width:12ch}
+.letter .intro{color:#4A4E56;line-height:1.65;font-size:16px;max-width:520px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6B6F76;margin-bottom:8px}
+.field input,.field select{width:100%;background:transparent;border:none;border-bottom:2px solid #C9CBC2;
+  font-family:inherit;font-size:17px;font-weight:700;color:#14151A;padding:9px 2px;min-height:44px;border-radius:0}
+.field input:focus,.field select:focus{outline:none;border-bottom-color:var(--lime-dark)}
+.field.full{grid-column:1/-1}
+.msg-preview{margin-top:30px;background:#ECECE4;border-radius:12px;padding:20px 22px;font-size:16px;line-height:1.65;white-space:pre-wrap}
+.msg-preview .cap{font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#6B6F76;display:block;margin-bottom:9px}
+.letter-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.btn.dark{background:#14151A;color:var(--text);border-color:#14151A}
+.btn.dark .arr{background:var(--lime);color:#0A0A0B}
+.btn.ghost-dark{border-color:#B9BBB0;color:#14151A}
+.btn.ghost-dark .arr{background:#14151A;color:var(--lime)}
+.wa-note{font-size:13px;color:#6B6F76;line-height:1.55;max-width:340px}
+.wa-note b{color:#14151A}
+@media(max-width:640px){.fields{grid-template-columns:1fr}
+  .letter .stamp{width:60px;height:60px;top:16px;right:16px;font-size:8.5px;padding:7px}
+  .letter .to{padding-right:72px;font-size:10px;letter-spacing:.2em}
+  .letter h2{margin-top:20px}}
+footer{border-top:1px solid var(--line);padding:34px 0 44px}
+.foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.foot p{color:var(--muted);font-size:14px;flex:1;min-width:220px;line-height:1.6}
+.overlay{position:fixed;inset:0;background:rgba(5,5,6,.78);backdrop-filter:blur(6px);z-index:80;
+  display:none;place-items:end center;padding:0}
+.overlay.open{display:grid}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:24px 24px 0 0;width:min(680px,100%);
+  max-height:88svh;overflow:auto;padding:30px 30px calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){.overlay{place-items:center;padding:24px}.sheet{border-radius:24px}}
+.sheet .cat{color:var(--lime);font-weight:700;font-size:14px}
+.sheet h3{font-size:clamp(26px,4.4vw,38px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;margin:8px 0 12px;line-height:1.05}
+.sheet p{color:var(--muted);line-height:1.68;font-size:16px}
+.sheet ul{list-style:none;margin:22px 0 6px;display:grid;gap:12px}
+.sheet li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.55}
+.sheet li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-top:7px}
+.sheet .note{margin-top:18px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.sheet .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);background:var(--lime);color:#0A0A0B;font-weight:900;font-size:14.5px;
+  padding:14px 22px;border-radius:999px;z-index:90;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="wrap nav">
+    <nav class="links left" aria-label="Navegação">
+      <a class="link active" href="#inicio">Início</a>
+      <a class="link" href="#sobre">Sobre</a>
+    </nav>
+    <a class="logo" href="#inicio" aria-label="Matheus — voltar ao início">Matheus<span>.</span></a>
+    <nav class="links right" aria-label="Navegação principal">
+      <a class="link" href="#projetos">Projetos</a>
+      <a class="link hide-s" href="#servicos">Serviços</a>
+      <a class="link hide-s" href="#processo">Processo</a>
+      <a class="btn small" href="#contato">Contato <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+    </nav>
+  </div>
+</header>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-giant" aria-hidden="true">
+      <div class="l1">Matheus</div>
+      <div class="l2">Cria <em>&amp;</em> Vende</div>
+    </div>
+    <div class="hero-stage">
+      <div class="hero-copy">
+        <p class="tags">Sites <b>/</b> Landing pages <b>/</b> Motion <b>/</b> Reels</p>
+        <h1>Eu crio sites e vídeos <span class="hl">que vendem.</span></h1>
+        <p>Sites, landing pages e motion graphics para empresas locais que querem ser encontradas, entendidas e chamadas no WhatsApp — sem complicação.</p>
+        <div class="hero-ctas">
+          <a class="btn solid" href="#projetos">Ver projetos <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+          <a class="btn" href="#contato">Pedir orçamento <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+        </div>
+      </div>
+      <div class="character">
+        <img src="assets/personagem-matheus.png" alt="Personagem 3D do Matheus, de camisa polo preta e braços cruzados, olhando direto para a câmera" width="657" height="1120">
+      </div>
+      <div class="hero-side">
+        <a class="featured" href="#projetos">
+          <img src="assets/projeto-sonho-meu-site.jpg" alt="Quarto com colchão do projeto Sonho Meu">
+          <span class="f-body">
+            <span><b>Projeto em destaque</b><small>Sonho Meu Colchões · site + vídeo + Reels</small></span>
+            <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
+          </span>
+        </a>
+        <div class="letter-mini" aria-hidden="true">
+          <span class="to">Para a sua empresa</span>
+          <span class="stamp">Vamos<br>criar?</span>
+          <p>Olá,<br><span id="typewriter"></span><span class="cursor"></span></p>
+          <span class="sign">Carta 01 / 01</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+</section>
+<section class="section" id="sobre">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">01</span><h2>Prazer, <span class="thin">sou o Matheus</span></h2></div>
+    <p class="sec-sub reveal">Eu junto site, vídeo e rede social numa apresentação só: a sua empresa aparece bem no celular, explica o que vende e leva o cliente direto para a conversa.</p>
+    <div class="about-grid">
+      <div class="about-lines reveal">
+        <p>Sites e landing pages <span class="hl">pensados para o celular</span>, onde o seu cliente realmente está.</p>
+        <p class="dim">Vídeos motion graphics narrados que apresentam a empresa em menos de um minuto.</p>
+        <p>Reels verticais para o Instagram, com legenda na tela para quem assiste sem som.</p>
+      </div>
+      <div class="signboard reveal">
+        <h3>Prazer,<span>Matheus</span></h3>
+        <dl>
+          <div class="row"><dt>O que faço</dt><dd>Sites, landing pages, motion graphics e Reels</dd></div>
+          <div class="row"><dt>Para quem</dt><dd>Empresas locais que vendem pelo WhatsApp e pelo Instagram</dd></div>
+          <div class="row"><dt>Entrega</dt><dd>Projeto completo: página, vídeo de apresentação e versão para redes sociais</dd></div>
+          <div class="row"><dt>Foco</dt><dd>Visual premium, leitura rápida e botão de contato sempre à mão</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="band" id="projetos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">02</span><h2>Trabalhos <span class="thin">em destaque</span></h2></div>
+    <p class="sec-sub reveal">Um projeto completo, do site ao Reels — criado para apresentar a loja e fechar a venda.</p>
+    <div class="projects">
+      <article class="card reveal">
+        <div class="browser"><i></i><i></i><i></i><span class="url">Sonho Meu Colchões e Acessórios</span></div>
+        <a class="thumb-link" href="https://muse.ai/s/landing-page-loja-sonho-meu-xwu6xjxxxtoxdmuc/8CxjOnKFu9Zcz7_3EHS19qyCYpPAjE9UBG2Rc5qMUvo" target="_blank" rel="noopener" aria-label="Abrir o site do projeto Sonho Meu em nova aba">
+          <img class="thumb" src="assets/projeto-sonho-meu-site.jpg" alt="Página inicial do site da Sonho Meu, com cama e colchão em quarto iluminado">
+        </a>
+        <div class="card-body">
+          <h3>Sonho Meu</h3>
+          <span class="cat">Landing page · Loja de colchões</span>
+          <p>Site de apresentação para a loja: ofertas em destaque, catálogo com filtros por tamanho, compra em um toque pelo WhatsApp, quiz de recomendação e as quatro unidades com endereços e horários.</p>
+          <div class="card-actions">
+            <a class="btn solid" href="https://muse.ai/s/landing-page-loja-sonho-meu-xwu6xjxxxtoxdmuc/8CxjOnKFu9Zcz7_3EHS19qyCYpPAjE9UBG2Rc5qMUvo" target="_blank" rel="noopener">Abrir o site do projeto <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+            <button class="btn" data-open="site">Ver detalhes <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="browser"><i></i><i></i><i></i><span class="url">Vídeo de apresentação · Motion graphics</span></div>
+        <video class="thumb-video" src="assets/video-apresentacao.mp4" poster="assets/video-apresentacao-poster.jpg"
+          controls playsinline preload="metadata"
+          aria-label="Vídeo de apresentação narrado da Sonho Meu, motion graphics de cerca de um minuto"></video>
+        <div class="card-body">
+          <h3>Vídeo que apresenta</h3>
+          <span class="cat">Motion graphics · Narração · 1 min — toque para assistir</span>
+          <p>Vídeo narrado de cerca de um minuto, em ritmo rápido, mostrando o site detalhe por detalhe: ofertas, parcelamento, catálogo, compra pelo WhatsApp e unidades.</p>
+          <button class="btn" data-open="video">Ver detalhes <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="browser"><i></i><i></i><i></i><span class="url">Reels · Instagram</span></div>
+        <div class="reels-frame">
+          <video src="assets/reels-instagram.mp4" poster="assets/reels-instagram-poster.jpg"
+            controls playsinline preload="metadata"
+            aria-label="Reels vertical da Sonho Meu para Instagram, 41 segundos"></video>
+        </div>
+        <div class="card-body">
+          <h3>Reels para Instagram</h3>
+          <span class="cat">Vídeo vertical · Redes sociais · 41s — toque para assistir</span>
+          <p>Versão em pé do vídeo, feita para o feed: gancho forte nos primeiros segundos, legenda na tela, selo de parcelamento animado e chamada para seguir e chamar no WhatsApp.</p>
+          <button class="btn" data-open="reels">Ver detalhes <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+        </div>
+      </article>
+      <article class="card next reveal">
+        <span class="plus">+</span>
+        <h3>O próximo projeto pode ser o seu</h3>
+        <p>Este espaço está reservado para a próxima empresa. Pode ser a sua loja, o seu serviço, o seu produto.</p>
+        <a class="btn solid" href="#contato">Quero o meu <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      </article>
+    </div>
+  </div>
+</div>
+<section class="section" style="padding-top:64px" aria-label="Imagens do projeto Sonho Meu">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span><h2 style="font-size:clamp(24px,3.6vw,38px)">Por dentro do projeto</h2></div>
+  </div>
+  <div class="gallery reveal"><div class="track" id="galleryTrack"></div></div>
+</section>
+<section class="section" id="servicos">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">03</span><h2>O que eu <span class="thin">faço por você</span></h2></div>
+    <p class="sec-sub reveal">Três frentes que se completam. Você pode pedir uma só — ou o pacote inteiro, como no projeto da Sonho Meu.</p>
+    <div class="skills-board reveal" id="skillsBoard" aria-label="Etiquetas de especialidades arrastáveis">
+      <span class="hint">arraste as etiquetas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg></span>
+    </div>
+    <div class="reveal">
+      <div class="service">
+        <span class="n">/ 01</span>
+        <h3>Sites e landing pages</h3>
+        <p>Página rápida e bonita no celular, com catálogo, ofertas, unidades e compra pelo WhatsApp em um toque. Cabeçalho fixo, movimento suave e leitura fácil.</p>
+        <p class="deliv"><b>Entrega:</b> página completa<br>catálogo · quiz · unidades</p>
+      </div>
+      <div class="service">
+        <span class="n">/ 02</span>
+        <h3>Vídeos motion graphics</h3>
+        <p>Apresentação narrada da sua empresa ou do seu site, com textos em movimento e ritmo ágil — feita para enviar no WhatsApp e fechar a venda.</p>
+        <p class="deliv"><b>Entrega:</b> vídeo narrado<br>roteiro · locução · legendas</p>
+      </div>
+      <div class="service">
+        <span class="n">/ 03</span>
+        <h3>Reels para Instagram</h3>
+        <p>Vídeo vertical com gancho nos primeiros segundos e legenda na tela, pronto para postar e atrair cliente novo para o perfil e para o WhatsApp.</p>
+        <p class="deliv"><b>Entrega:</b> Reels vertical<br>capa · legenda do post</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section" id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">04</span><h2>Como <span class="thin">trabalhamos</span></h2></div>
+    <p class="sec-sub reveal">Um caminho simples, sem reunião infinita: você vê o projeto nascendo e aprova cada etapa.</p>
+    <div class="timeline reveal">
+      <div class="step"><span class="n">Passo 01</span><h3>Conversa</h3>
+        <p>Você me conta o que vende, para quem vende e o que quer que o cliente faça: chamar no WhatsApp, visitar a loja, pedir orçamento.</p></div>
+      <div class="step"><span class="n">Passo 02</span><h3>Rascunho</h3>
+        <p>Eu monto a primeira versão completa — site, vídeo ou os dois — para você ver o projeto de verdade, não uma promessa.</p></div>
+      <div class="step"><span class="n">Passo 03</span><h3>Ajustes</h3>
+        <p>Você aponta o que quer mudar: cores, textos, fotos, botões. A gente refina até ficar com a cara da sua empresa.</p></div>
+      <div class="step"><span class="n">Passo 04</span><h3>Entrega</h3>
+        <p>Projeto final pronto para publicar e divulgar: página no ar, vídeo para enviar e Reels para postar.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section contact" id="contato">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-num">05</span><h2>Sua vez <span class="thin">de escrever</span></h2></div>
+    <p class="sec-sub reveal">Preencha a carta abaixo e a mensagem se monta sozinha, pronta para enviar.</p>
+    <form class="letter reveal" id="letterForm">
+      <span class="to">Para: Matheus · Criação de sites e vídeos</span>
+      <span class="stamp">Assinar<br>e enviar</span>
+      <h2>Agora é a sua vez de escrever</h2>
+      <p class="intro">Conte rapidinho quem você é e o que a sua empresa precisa. Sem compromisso: a conversa começa por aqui.</p>
+      <div class="fields">
+        <div class="field"><label for="fNome">Seu nome</label>
+          <input id="fNome" type="text" placeholder="Ex.: Ana" autocomplete="name"></div>
+        <div class="field"><label for="fEmpresa">Sua empresa</label>
+          <input id="fEmpresa" type="text" placeholder="Ex.: Loja da Ana" autocomplete="organization"></div>
+        <div class="field full"><label for="fServico">O que você precisa?</label>
+          <select id="fServico">
+            <option>Um site / landing page</option>
+            <option>Um vídeo motion graphics</option>
+            <option>Um Reels para Instagram</option>
+            <option>O pacote completo: site + vídeo + Reels</option>
+            <option>Ainda não sei — quero uma sugestão</option>
+          </select></div>
+      </div>
+      <div class="msg-preview"><span class="cap">Sua mensagem</span><span id="msgText"></span></div>
+      <div class="letter-actions">
+        <button type="button" class="btn dark" id="copyBtn">Copiar mensagem <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+        <button type="button" class="btn ghost-dark" id="waBtn" aria-describedby="waNote">Enviar no WhatsApp <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
+        <p class="wa-note" id="waNote"><b>WhatsApp a caminho:</b> o número entra aqui em breve. Por enquanto, copie a mensagem e guarde — ou volte daqui a pouco.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#inicio">Matheus<span>.</span></a>
+    <p>Sites, landing pages, motion graphics e Reels para empresas locais.<br>Feito para vender — no celular, no Instagram e no WhatsApp.</p>
+    <a class="btn small" href="#inicio">Voltar ao topo <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span></a>
+  </div>
+</footer>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <span class="cat" id="sheetCat"></span>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetDesc"></p>
+    <ul id="sheetList"></ul>
+    <p class="note" id="sheetNote"></p>
+    <div class="actions">
+      <a class="btn solid" id="sheetLink" href="https://muse.ai/s/landing-page-loja-sonho-meu-xwu6xjxxxtoxdmuc/8CxjOnKFu9Zcz7_3EHS19qyCYpPAjE9UBG2Rc5qMUvo" target="_blank" rel="noopener" hidden>Abrir o site do projeto <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      <a class="btn solid" href="#contato" id="sheetCta">Quero algo assim <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></a>
+      <button class="btn" id="sheetClose">Fechar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Mensagem copiada</div>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header = document.getElementById("header");
+  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  var items = ["Sites que vendem","Landing pages","Motion graphics","Reels para Instagram","Compra pelo WhatsApp","Visual premium"];
+  var half = items.map(function(t){return "<span>"+t+"</span>";}).join("");
+  document.getElementById("marqueeTrack").innerHTML = half + half;
+  var shots = [
+    ["assets/projeto-sonho-meu-site.jpg","Página inicial — ofertas em destaque"],
+    ["assets/video-apresentacao-poster.jpg","Vídeo motion graphics — catálogo inteligente"],
+    ["assets/galeria-catalogo.jpg","Catálogo — fotos que vendem o descanso"],
+    ["assets/reels-instagram-poster.jpg","Reels vertical — ofertas em até 12x"],
+    ["assets/galeria-produto.jpg","Produto — tamanhos, preço e parcela"],
+    ["assets/galeria-quiz.jpg","Quiz — o colchão ideal para cada pessoa"]
+  ];
+  var g = shots.map(function(s){
+    return '<figure><img src="'+s[0]+'" alt="'+s[1]+'" loading="lazy"><figcaption>'+s[1]+"</figcaption></figure>";
+  }).join("");
+  document.getElementById("galleryTrack").innerHTML = g + g;
+  function autoScroll(track, speed){
+    if (!track) return;
+    var offset = 0, half = 0, last = null, visible = false;
+    function measure(){
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      half = (track.scrollWidth + gap) / 2;
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(track);
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; },
+      {rootMargin:"80px"}).observe(track);
+    (function frame(t){
+      if (last !== null && visible && half > 0) {
+        var dt = Math.min(t - last, 100) / 1000;
+        offset = (offset + speed * dt) % half;
+        track.style.transform = "translate3d(" + (-offset) + "px,0,0)";
+      }
+      last = t;
+      requestAnimationFrame(frame);
+    })(performance.now());
+  }
+  autoScroll(document.getElementById("marqueeTrack"), 55);
+  autoScroll(document.getElementById("galleryTrack"), 45);
+  var phrases = ["sua empresa merece um site que vende.",
+                 "um vídeo curto pode fechar a venda.",
+                 "seu próximo cliente está no celular."];
+  var tw = document.getElementById("typewriter");
+  if (reduced) { tw.textContent = phrases[0]; }
+  else {
+    var pi = 0, ci = 0, deleting = false;
+    (function tick(){
+      var word = phrases[pi];
+      ci += deleting ? -1 : 1;
+      tw.textContent = word.slice(0, ci);
+      var wait = deleting ? 26 : 52;
+      if (!deleting && ci === word.length) { wait = 2100; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; wait = 420; }
+      setTimeout(tick, wait);
+    })();
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  var board = document.getElementById("skillsBoard");
+  var chips = [
+    ["Landing pages","lime",4,8,-4],["Catálogo de produtos","dark",33,5,3],
+    ["Motion graphics","lime",68,9,-2],
+    ["Compra pelo WhatsApp","light",6,32,2],["Reels verticais","dark",44,29,-3],
+    ["Narração profissional","light",66,34,3],
+    ["Quiz de recomendação","dark",4,56,-3],["Ofertas e banners","lime",38,53,2],
+    ["Unidades e horários","light",64,58,-2],
+    ["Visual premium","dark",6,80,2],["Legenda na tela","lime",34,77,-3],
+    ["Feito para o celular","dark",60,82,3]
+  ];
+  chips.forEach(function(c){
+    var el = document.createElement("span");
+    el.className = "chip " + c[1]; el.textContent = c[0];
+    el.style.left = c[2] + "%"; el.style.top = c[3] + "%";
+    el.style.transform = "rotate(" + c[4] + "deg)";
+    el.dataset.rot = c[4];
+    board.appendChild(el);
+    el.addEventListener("pointerdown", function(ev){
+      ev.preventDefault();
+      var br = board.getBoundingClientRect(), er = el.getBoundingClientRect();
+      var dx = ev.clientX - br.left, dy = ev.clientY - br.top;
+      el.style.zIndex = 5; el.setPointerCapture(ev.pointerId);
+      function move(e){
+        var x = e.clientX - br.left - dx, y = e.clientY - br.top - dy;
+        x = Math.max(4, Math.min(x, br.width - er.width - 4));
+        y = Math.max(4, Math.min(y, br.height - er.height - 4));
+        el.style.left = x + "px"; el.style.top = y + "px";
+        el.style.transform = "rotate(0deg) scale(1.06)";
+      }
+      function up(){
+        el.style.transform = "rotate(" + el.dataset.rot + "deg)";
+        el.removeEventListener("pointermove", move);
+        el.removeEventListener("pointerup", up);
+        el.removeEventListener("pointercancel", up);
+      }
+      el.addEventListener("pointermove", move);
+      el.addEventListener("pointerup", up);
+      el.addEventListener("pointercancel", up);
+    });
+  });
+  var details = {
+    site: {
+      cat: "Landing page · Loja de colchões",
+      title: "Sonho Meu — o site",
+      desc: "Projeto de apresentação criado para a Sonho Meu Colchões e Acessórios, loja com quatro unidades em Olinda, Recife e Paulista (PE). A página foi desenhada para o celular: o cliente vê a oferta, compara o colchão e chama a loja em um toque.",
+      list: ["Banner de ofertas passando sozinho, com selo de parcelamento e contagem regressiva",
+             "Catálogo com filtros por tamanho, preço e parcela em destaque",
+             "Botão de compra pelo WhatsApp com a mensagem já montada",
+             "Quiz rápido que recomenda o colchão ideal",
+             "Quatro unidades com endereço, horário e situação de aberta/fechada"],
+      note: "Projeto de apresentação feito para a loja conhecer a proposta."
+    },
+    video: {
+      cat: "Motion graphics · Narração",
+      title: "Vídeo de apresentação",
+      desc: "Vídeo narrado com voz masculina e ritmo rápido, em estilo motion graphics, mostrando o site da Sonho Meu detalhe por detalhe — feito para apresentar o projeto e fechar a venda.",
+      list: ["Cerca de um minuto, direto ao ponto",
+             "Textos em movimento e selo de parcelamento animado",
+             "Mostra catálogo, compra pelo WhatsApp, quiz e unidades",
+             "Fechamento com convite para aprovar e publicar"],
+      note: "Ideal para enviar no WhatsApp do cliente ou apresentar pessoalmente."
+    },
+    reels: {
+      cat: "Vídeo vertical · Instagram",
+      title: "Reels para Instagram",
+      desc: "Versão vertical do vídeo, pensada para o feed da loja: gancho forte no começo, legenda na tela para quem assiste sem som e chamada para seguir o perfil e chamar no WhatsApp.",
+      list: ["Formato em pé, tela cheia no celular",
+             "Legenda embutida e textos grandes e legíveis",
+             "Ofertas, catálogo, quiz e unidades em poucos segundos",
+             "Legenda do post pronta, com hashtags"],
+      note: "Pronto para postar e atrair cliente novo para a loja."
+    }
+  };
+  var overlay = document.getElementById("overlay");
+  function openSheet(key){
+    var d = details[key]; if (!d) return;
+    document.getElementById("sheetCat").textContent = d.cat;
+    document.getElementById("sheetTitle").textContent = d.title;
+    document.getElementById("sheetDesc").textContent = d.desc;
+    document.getElementById("sheetList").innerHTML = d.list.map(function(i){return "<li>"+i+"</li>";}).join("");
+    document.getElementById("sheetNote").textContent = d.note;
+    document.getElementById("sheetLink").hidden = key !== "site";
+    overlay.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("sheetClose").focus();
+  }
+  function closeSheet(){ overlay.classList.remove("open"); document.body.style.overflow = ""; }
+  document.querySelectorAll("[data-open]").forEach(function(b){
+    b.addEventListener("click", function(){ openSheet(b.dataset.open); });
+  });
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  document.getElementById("sheetCta").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+  var videos = document.querySelectorAll("video");
+  videos.forEach(function(v){
+    v.addEventListener("play", function(){
+      videos.forEach(function(o){ if (o !== v && !o.paused) o.pause(); });
+    });
+  });
+  var preloading = null, preloadQueue = [];
+  function startPreload(v){
+    preloading = v;
+    v.preload = "auto";
+    v.load();
+    var done = false;
+    function finish(){
+      if (done) return; done = true;
+      if (preloading === v) preloading = null;
+      var next = preloadQueue.shift();
+      if (next) startPreload(next);
+    }
+    v.addEventListener("canplaythrough", finish, {once:true});
+    v.addEventListener("error", finish, {once:true});
+    setTimeout(finish, 12000);
+  }
+  var videoIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var v = e.target;
+      if (!e.isIntersecting) return;
+      videoIO.unobserve(v);
+      if (!v.paused || v.currentTime !== 0) return;
+      if (preloading) preloadQueue.push(v); else startPreload(v);
+    });
+  }, {rootMargin:"500px 0px"});
+  videos.forEach(function(v){ videoIO.observe(v); });
+  var nome = document.getElementById("fNome"),
+      empresa = document.getElementById("fEmpresa"),
+      servico = document.getElementById("fServico"),
+      msg = document.getElementById("msgText");
+  function buildMsg(){
+    var n = nome.value.trim(), e = empresa.value.trim();
+    var text = "Olá, Matheus! " +
+      (n ? "Meu nome é " + n + (e ? ", da " + e : "") + ". " : (e ? "Falo pela " + e + ". " : "")) +
+      "Vi seu portfólio e quero um orçamento: " + servico.value.toLowerCase() + ". " +
+      "Pode me passar mais informações?";
+    msg.textContent = text;
+    return text;
+  }
+  [nome, empresa, servico].forEach(function(f){ f.addEventListener("input", buildMsg); });
+  buildMsg();
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(text){
+    toast.textContent = text;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = buildMsg();
+    function done(){ showToast("Mensagem copiada"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ showToast("Selecione a mensagem e copie"); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById("waBtn").addEventListener("click", function(){
+    showToast("WhatsApp em breve — copie a mensagem por enquanto");
+  });
+})();
+</script>
+</body>
+</html>
