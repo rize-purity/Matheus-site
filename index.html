@@ -542,7 +542,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <div class="letter-actions">
         <button type="button" class="btn dark" id="copyBtn">Copiar mensagem <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
         <button type="button" class="btn ghost-dark" id="waBtn" aria-describedby="waNote">Enviar no WhatsApp <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
-        <p class="wa-note" id="waNote"><b>WhatsApp a caminho:</b> o número entra aqui em breve. Por enquanto, copie a mensagem e guarde — ou volte daqui a pouco.</p>
+        <p class="wa-note" id="waNote">Ao tocar, o WhatsApp abre com a mensagem já montada — é só enviar.</p>
       </div>
     </form>
   </div>
@@ -832,7 +832,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     }
   });
   document.getElementById("waBtn").addEventListener("click", function(){
-    showToast("WhatsApp em breve — copie a mensagem por enquanto");
+    var url = "https://wa.me/5581992458807?text=" + encodeURIComponent(buildMsg());
+    window.open(url, "_blank", "noopener");
   });
 })();
 </script>
