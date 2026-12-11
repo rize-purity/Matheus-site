@@ -1,0 +1,18 @@
+# Segredos e chaves — nunca enviar ao GitHub
+.env
+.env.*
+!.env.example
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependências e builds (caso o projeto cresça no futuro)
+node_modules/
+dist/
