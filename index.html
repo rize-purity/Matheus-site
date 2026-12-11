@@ -8,6 +8,7 @@
 <title>Matheus — Sites e vídeos que vendem</title>
 <meta name="description" content="Portfólio do Matheus: criação de sites, landing pages, vídeos motion graphics e Reels para empresas locais.">
 <style>
+/* ===== Paleta (troque aqui) ===== */
 :root{
   --bg:#0A0A0B; --surface:#16181D; --surface2:#1D2027;
   --lime:#C6F135; --lime-dark:#9DC41F;
@@ -25,6 +26,8 @@ button{font-family:inherit;cursor:pointer}
 section{scroll-margin-top:calc(var(--header-h) + 10px)}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 ::selection{background:var(--lime);color:#0A0A0B}
+
+/* ===== Cabeçalho fixo ===== */
 header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
   background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
@@ -59,6 +62,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
   .btn.small .arr{width:22px;height:22px}
 }
 @media(max-width:430px){ .nav a.link.hide-s{display:none} }
+
+/* ===== Hero ===== */
 .hero{position:relative;padding-top:calc(var(--header-h) + 26px);overflow:hidden;
   background:radial-gradient(900px 520px at 50% 38%,rgba(198,241,53,.10),transparent 62%),var(--bg)}
 .hero-giant{position:relative;z-index:1;text-align:center;line-height:.86;user-select:none}
@@ -75,10 +80,12 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .hero-copy p{color:var(--muted);font-size:16px;line-height:1.6}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .character{position:relative;justify-self:center}
-.character::before{content:"";position:absolute;inset:auto 6% 2% 6%;height:34px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(198,241,53,.35),transparent);filter:blur(10px)}
+.character::before{content:"";position:absolute;inset:8% -18% 0 -18%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(198,241,53,.16),transparent 72%)}
+.character::after{content:"";position:absolute;left:6%;right:6%;bottom:2%;height:34px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
 .character img{height:min(560px,58vw);width:auto;position:relative;
-  filter:drop-shadow(0 24px 44px rgba(0,0,0,.65));animation:floaty 5.5s ease-in-out infinite}
+  animation:floaty 5.5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .hero-side{display:flex;flex-direction:column;gap:18px;align-items:flex-end;padding-bottom:6px}
 .featured{width:min(330px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -112,11 +119,18 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
   .hero-side{align-items:center}
   .featured,.letter-mini{width:min(420px,100%)}
 }
-.marquee{background:var(--lime);color:#0A0A0B;overflow:hidden;padding:13px 0;transform:rotate(-.6deg) scale(1.02)}
-.marquee .track{display:flex;gap:0;width:max-content;will-change:transform}
+
+/* ===== Faixa rolando ===== */
+.marquee{background:var(--lime);color:#0A0A0B;overflow:hidden;padding:13px 0;width:104%;margin-left:-2%;
+  transform:rotate(-.6deg) translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.marquee .track{display:flex;gap:0;width:max-content;will-change:transform;transform:translateZ(0);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:0 18px;white-space:nowrap}
 .marquee span::after{content:"";display:inline-block;width:7px;height:7px;background:#0A0A0B;
   transform:rotate(45deg);margin-left:36px;vertical-align:2px}
+
+/* ===== Seções ===== */
 .section{padding:96px 0 30px}
 .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:14px}
 .sec-num{font-size:14px;font-weight:900;color:var(--lime);letter-spacing:.2em}
@@ -125,6 +139,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .sec-sub{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:640px;margin-bottom:44px}
 .reveal{transform:translateY(18px);transition:transform .7s ease}
 .reveal.in{transform:none}
+
+/* Sobre */
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
 .about-lines p{font-size:clamp(23px,3vw,34px);font-weight:700;line-height:1.28;letter-spacing:-.015em;margin-bottom:26px}
 .about-lines p .hl{color:var(--lime)}
@@ -141,6 +157,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .signboard dt{color:var(--muted);font-size:13.5px}
 .signboard dd{font-size:15px;line-height:1.5;font-weight:700}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.signboard{margin-bottom:40px}}
+
+/* Projetos */
 .band{background:var(--lime);color:#0A0A0B;margin-top:90px;padding:54px 0 0}
 .band .sec-num{color:#0A0A0B;opacity:.65}
 .band h2{color:#0A0A0B}
@@ -178,6 +196,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .card.next h3{font-size:clamp(26px,3vw,36px);font-weight:900;text-transform:uppercase;line-height:1.05}
 .card.next p{flex:none}
 @media(max-width:820px){.projects{grid-template-columns:1fr}}
+
+/* Galeria passando */
 .gallery{overflow:hidden;padding:8px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .gallery .track{display:flex;gap:18px;width:max-content;will-change:transform}
@@ -185,6 +205,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .gallery img{height:212px;width:100%;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 .gallery figcaption{font-size:13px;color:var(--muted);margin-top:9px;letter-spacing:.04em;line-height:1.45}
 @media(max-width:640px){.gallery figure{width:262px}.gallery img{height:166px}}
+
+/* Serviços + skills */
 .skills-board{position:relative;height:340px;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--radius);overflow:hidden;margin-bottom:56px;
   background-image:radial-gradient(rgba(245,245,240,.14) 1.4px,transparent 1.4px);background-size:26px 26px}
@@ -215,6 +237,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
   .skills-board{height:400px}
   .chip{font-size:12px;padding:9px 13px;min-height:38px}
 }
+
+/* Processo */
 .timeline{position:relative;margin-left:8px;padding-left:44px}
 .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
   background:linear-gradient(var(--lime),rgba(198,241,53,.12))}
@@ -225,6 +249,8 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .step .n{font-size:12.5px;font-weight:900;letter-spacing:.22em;color:var(--lime);text-transform:uppercase}
 .step h3{font-size:clamp(23px,3vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;margin:7px 0 9px}
 .step p{color:var(--muted);line-height:1.65;max-width:620px;font-size:16px}
+
+/* Contato carta */
 .contact{padding-bottom:110px}
 .letter{background:var(--text);color:#14151A;border-radius:8px;padding:clamp(28px,5vw,56px);
   transform:rotate(-.8deg);box-shadow:0 34px 70px rgba(0,0,0,.55);position:relative;max-width:880px;margin-inline:auto}
@@ -254,9 +280,12 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
   .letter .stamp{width:60px;height:60px;top:16px;right:16px;font-size:8.5px;padding:7px}
   .letter .to{padding-right:72px;font-size:10px;letter-spacing:.2em}
   .letter h2{margin-top:20px}}
+
 footer{border-top:1px solid var(--line);padding:34px 0 44px}
 .foot{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .foot p{color:var(--muted);font-size:14px;flex:1;min-width:220px;line-height:1.6}
+
+/* Modal */
 .overlay{position:fixed;inset:0;background:rgba(5,5,6,.78);backdrop-filter:blur(6px);z-index:80;
   display:none;place-items:end center;padding:0}
 .overlay.open{display:grid}
@@ -282,6 +311,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 </style>
 </head>
 <body>
+
 <header id="header">
   <div class="wrap nav">
     <nav class="links left" aria-label="Navegação">
@@ -297,6 +327,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </nav>
   </div>
 </header>
+
+<!-- HERO -->
 <section class="hero" id="inicio">
   <div class="wrap">
     <div class="hero-giant" aria-hidden="true">
@@ -335,6 +367,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   </div>
   <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
 </section>
+
+<!-- SOBRE -->
 <section class="section" id="sobre">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">01</span><h2>Prazer, <span class="thin">sou o Matheus</span></h2></div>
@@ -357,6 +391,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </div>
   </div>
 </section>
+
+<!-- PROJETOS -->
 <div class="band" id="projetos">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">02</span><h2>Trabalhos <span class="thin">em destaque</span></h2></div>
@@ -377,6 +413,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           </div>
         </div>
       </article>
+
       <article class="card reveal">
         <div class="browser"><i></i><i></i><i></i><span class="url">Vídeo de apresentação · Motion graphics</span></div>
         <video class="thumb-video" src="assets/video-apresentacao.mp4" poster="assets/video-apresentacao-poster.jpg"
@@ -389,6 +426,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           <button class="btn" data-open="video">Ver detalhes <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
         </div>
       </article>
+
       <article class="card reveal">
         <div class="browser"><i></i><i></i><i></i><span class="url">Reels · Instagram</span></div>
         <div class="reels-frame">
@@ -403,6 +441,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
           <button class="btn" data-open="reels">Ver detalhes <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span></button>
         </div>
       </article>
+
       <article class="card next reveal">
         <span class="plus">+</span>
         <h3>O próximo projeto pode ser o seu</h3>
@@ -412,19 +451,25 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </div>
   </div>
 </div>
+
+<!-- GALERIA -->
 <section class="section" style="padding-top:64px" aria-label="Imagens do projeto Sonho Meu">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span><h2 style="font-size:clamp(24px,3.6vw,38px)">Por dentro do projeto</h2></div>
   </div>
   <div class="gallery reveal"><div class="track" id="galleryTrack"></div></div>
 </section>
+
+<!-- SERVIÇOS -->
 <section class="section" id="servicos">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">03</span><h2>O que eu <span class="thin">faço por você</span></h2></div>
     <p class="sec-sub reveal">Três frentes que se completam. Você pode pedir uma só — ou o pacote inteiro, como no projeto da Sonho Meu.</p>
+
     <div class="skills-board reveal" id="skillsBoard" aria-label="Etiquetas de especialidades arrastáveis">
       <span class="hint">arraste as etiquetas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg></span>
     </div>
+
     <div class="reveal">
       <div class="service">
         <span class="n">/ 01</span>
@@ -447,6 +492,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </div>
   </div>
 </section>
+
+<!-- PROCESSO -->
 <section class="section" id="processo">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">04</span><h2>Como <span class="thin">trabalhamos</span></h2></div>
@@ -463,10 +510,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </div>
   </div>
 </section>
+
+<!-- CONTATO -->
 <section class="section contact" id="contato">
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">05</span><h2>Sua vez <span class="thin">de escrever</span></h2></div>
     <p class="sec-sub reveal">Preencha a carta abaixo e a mensagem se monta sozinha, pronta para enviar.</p>
+
     <form class="letter reveal" id="letterForm">
       <span class="to">Para: Matheus · Criação de sites e vídeos</span>
       <span class="stamp">Assinar<br>e enviar</span>
@@ -495,6 +545,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     </form>
   </div>
 </section>
+
 <footer>
   <div class="wrap foot">
     <a class="logo" href="#inicio">Matheus<span>.</span></a>
@@ -502,6 +553,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     <a class="btn small" href="#inicio">Voltar ao topo <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></span></a>
   </div>
 </footer>
+
+<!-- Modal de detalhes -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet">
     <span class="cat" id="sheetCat"></span>
@@ -517,16 +570,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   </div>
 </div>
 <div class="toast" id="toast">Mensagem copiada</div>
+
 <script>
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Cabeçalho */
   var header = document.getElementById("header");
   function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* Faixa rolando */
   var items = ["Sites que vendem","Landing pages","Motion graphics","Reels para Instagram","Compra pelo WhatsApp","Visual premium"];
   var half = items.map(function(t){return "<span>"+t+"</span>";}).join("");
   document.getElementById("marqueeTrack").innerHTML = half + half;
+
+  /* Galeria do projeto */
   var shots = [
     ["assets/projeto-sonho-meu-site.jpg","Página inicial — ofertas em destaque"],
     ["assets/video-apresentacao-poster.jpg","Vídeo motion graphics — catálogo inteligente"],
@@ -539,6 +599,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     return '<figure><img src="'+s[0]+'" alt="'+s[1]+'" loading="lazy"><figcaption>'+s[1]+"</figcaption></figure>";
   }).join("");
   document.getElementById("galleryTrack").innerHTML = g + g;
+
+  /* Faixas passando sozinhas, em loop sem emenda.
+     Via JS de propósito: animação CSS para no iPhone com "reduzir movimento"
+     ligado, e aqui o movimento é o efeito principal da seção. */
   function autoScroll(track, speed){
     if (!track) return;
     var offset = 0, half = 0, last = null, visible = false;
@@ -563,6 +627,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   }
   autoScroll(document.getElementById("marqueeTrack"), 55);
   autoScroll(document.getElementById("galleryTrack"), 45);
+
+  /* Letra digitando no hero */
   var phrases = ["sua empresa merece um site que vende.",
                  "um vídeo curto pode fechar a venda.",
                  "seu próximo cliente está no celular."];
@@ -580,10 +646,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       setTimeout(tick, wait);
     })();
   }
+
+  /* Entrada suave das seções */
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, {threshold:.12});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* Etiquetas arrastáveis */
   var board = document.getElementById("skillsBoard");
   var chips = [
     ["Landing pages","lime",4,8,-4],["Catálogo de produtos","dark",33,5,3],
@@ -605,7 +675,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     el.addEventListener("pointerdown", function(ev){
       ev.preventDefault();
       var br = board.getBoundingClientRect(), er = el.getBoundingClientRect();
-      var dx = ev.clientX - br.left, dy = ev.clientY - br.top;
+      var dx = ev.clientX - er.left, dy = ev.clientY - er.top;
       el.style.zIndex = 5; el.setPointerCapture(ev.pointerId);
       function move(e){
         var x = e.clientX - br.left - dx, y = e.clientY - br.top - dy;
@@ -625,6 +695,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       el.addEventListener("pointercancel", up);
     });
   });
+
+  /* Detalhes dos projetos */
   var details = {
     site: {
       cat: "Landing page · Loja de colchões",
@@ -679,12 +751,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   document.getElementById("sheetCta").addEventListener("click", closeSheet);
   overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
+  /* Um vídeo por vez */
   var videos = document.querySelectorAll("video");
   videos.forEach(function(v){
     v.addEventListener("play", function(){
       videos.forEach(function(o){ if (o !== v && !o.paused) o.pause(); });
     });
   });
+
+  /* Vídeos leves: nada é baixado ao abrir a página (preload="metadata").
+     Quando um card está chegando na tela, ele pré-carrega para o toque em
+     play responder na hora — um vídeo por vez, para não competir por banda. */
   var preloading = null, preloadQueue = [];
   function startPreload(v){
     preloading = v;
@@ -711,6 +789,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     });
   }, {rootMargin:"500px 0px"});
   videos.forEach(function(v){ videoIO.observe(v); });
+
+  /* Carta de contato */
   var nome = document.getElementById("fNome"),
       empresa = document.getElementById("fEmpresa"),
       servico = document.getElementById("fServico"),
@@ -726,6 +806,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   }
   [nome, empresa, servico].forEach(function(f){ f.addEventListener("input", buildMsg); });
   buildMsg();
+
   var toast = document.getElementById("toast"), toastTimer;
   function showToast(text){
     toast.textContent = text;
