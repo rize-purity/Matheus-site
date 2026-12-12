@@ -138,11 +138,12 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 }
 
 /* ===== Faixa rolando ===== */
-.marquee{background:var(--lime);color:#0A0A0B;overflow:hidden;padding:13px 0;width:104%;margin-left:-2%;
-  transform:rotate(-.6deg) translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.marquee .track{display:flex;gap:0;width:max-content;will-change:transform;transform:translateZ(0);
-  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.marquee{background:var(--lime);color:#0A0A0B;overflow:hidden;padding:13px 0;width:100%;margin:0;
+  /* Sem rotate/scale: inclinação serrilha as bordas no iPhone. Faixa reta, limpa. */
+  transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+.marquee .track{display:flex;gap:0;width:max-content;will-change:transform;transform:translate3d(0,0,0);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;-webkit-font-smoothing:antialiased}
 .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;padding:0 18px;white-space:nowrap}
 .marquee span::after{content:"";display:inline-block;width:7px;height:7px;background:#0A0A0B;
   transform:rotate(45deg);margin-left:36px;vertical-align:2px}
@@ -651,7 +652,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       if (last !== null && visible && half > 0) {
         var dt = Math.min(t - last, 100) / 1000;
         offset = (offset + speed * dt) % half;
-        track.style.transform = "translate3d(" + (-offset) + "px,0,0)";
+        track.style.transform = "translate3d(" + (-Math.round(offset*100)/100) + "px,0,0)";
       }
       last = t;
       requestAnimationFrame(frame);
