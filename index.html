@@ -334,6 +334,46 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
+
+/* ===== Painéis expansíveis (navegação sem rolar a página inteira) ===== */
+.section.panel{padding:0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--header-h) + 6px)}
+.band.panel{margin-top:0;padding:0;scroll-margin-top:calc(var(--header-h) + 6px)}
+.panel-toggle{width:100%;display:flex;align-items:center;gap:18px;text-align:left;background:transparent;
+  border:none;color:inherit;padding:30px 0;min-height:64px;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;transition:opacity .12s ease}
+.panel-toggle:active{opacity:.72}
+.panel-toggle .p-num{font-size:14px;font-weight:900;color:var(--lime);letter-spacing:.2em;flex:none}
+.band .panel-toggle .p-num{color:#0A0A0B;opacity:.65}
+.panel-toggle .p-title{font-size:clamp(28px,4.6vw,50px);letter-spacing:-.03em;line-height:1.02;
+  text-transform:uppercase;font-weight:900;flex:1}
+.panel-toggle .p-title .thin{color:transparent;-webkit-text-stroke:1.6px var(--text)}
+.band .panel-toggle .p-title{color:#0A0A0B}
+.band .panel-toggle .p-title .thin{-webkit-text-stroke:1.6px #0A0A0B}
+.panel-toggle .p-action{font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);flex:none}
+.band .panel-toggle .p-action{color:rgba(10,10,11,.65)}
+.panel-toggle .p-chev{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  border:1.6px solid rgba(198,241,53,.65);color:var(--lime);
+  transition:transform .3s cubic-bezier(.2,.8,.25,1),background-color .15s ease,color .15s ease}
+.panel-toggle .p-chev svg{width:17px;height:17px;display:block}
+.band .panel-toggle .p-chev{border-color:rgba(10,10,11,.55);color:#0A0A0B}
+.panel.open .panel-toggle .p-chev{transform:rotate(180deg);background:var(--lime);color:#0A0A0B}
+.band.panel.open .panel-toggle .p-chev{background:#0A0A0B;color:var(--lime)}
+.panel-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;
+  transition:grid-template-rows .32s cubic-bezier(.2,.8,.25,1),opacity .26s ease,visibility 0s linear .32s}
+.panel.open .panel-body{grid-template-rows:1fr;opacity:1;visibility:visible;
+  transition:grid-template-rows .32s cubic-bezier(.2,.8,.25,1),opacity .26s ease}
+.panel-inner{overflow:hidden;min-height:0}
+.panel-inner>.wrap{padding-bottom:64px}
+.band .panel-inner>.wrap{padding-bottom:0}
+#sobre .panel-inner>.wrap{padding-bottom:170px}
+@media(max-width:900px){#sobre .panel-inner>.wrap{padding-bottom:210px}}
+.panel .gallery-section{background:var(--bg);color:var(--text);padding:56px 0 64px}
+@media(max-width:640px){
+  .panel-toggle{gap:12px;padding:24px 0}
+  .panel-toggle .p-action{display:none}
+  .panel-toggle .p-chev{width:38px;height:38px}
+}
 </style>
 </head>
 <body>
@@ -822,6 +862,134 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     });
   }, {rootMargin:"500px 0px"});
   videos.forEach(function(v){ videoIO.observe(v); });
+
+
+  /* ===== Painéis expansíveis =====
+     Clicar num comando expande o conteúdo no lugar (accordion),
+     em vez de rolar a página inteira até a seção. */
+  var panelIds = ["sobre","projetos","servicos","processo","contato"];
+  var panels = {};
+  var chevSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9l7 7 7-7"/></svg>';
+
+  /* A galeria faz parte do painel de Projetos */
+  var projetosEl = document.getElementById("projetos");
+  var gallerySection = document.querySelector(".gallery") &&
+    document.querySelector(".gallery").closest("section");
+  if (projetosEl && gallerySection) {
+    gallerySection.classList.add("gallery-section");
+    gallerySection.removeAttribute("style");
+    projetosEl.appendChild(gallerySection);
+  }
+
+  panelIds.forEach(function(id){
+    var sec = document.getElementById(id);
+    if (!sec) return;
+    var head = sec.querySelector(".sec-head");
+    var num = head ? head.querySelector(".sec-num") : null;
+    var title = head ? head.querySelector("h2") : null;
+    var numHtml = num ? num.innerHTML : "";
+    var titleHtml = title ? title.innerHTML : id;
+    if (head) head.remove();
+
+    var body = document.createElement("div");
+    body.className = "panel-body";
+    body.id = "panel-" + id;
+    var inner = document.createElement("div");
+    inner.className = "panel-inner";
+    while (sec.firstChild) inner.appendChild(sec.firstChild);
+    body.appendChild(inner);
+
+    var toggleWrap = document.createElement("div");
+    toggleWrap.className = "wrap";
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "panel-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", body.id);
+    toggle.innerHTML =
+      '<span class="p-num">' + numHtml + '</span>' +
+      '<span class="p-title" role="heading" aria-level="2">' + titleHtml + '</span>' +
+      '<span class="p-action">Abrir</span>' +
+      '<span class="p-chev">' + chevSvg + '</span>';
+    toggleWrap.appendChild(toggle);
+
+    sec.classList.add("panel");
+    sec.appendChild(toggleWrap);
+    sec.appendChild(body);
+    panels[id] = {sec: sec, toggle: toggle, body: body};
+
+    toggle.addEventListener("click", function(){
+      if (sec.classList.contains("open")) closePanel(id);
+      else openPanel(id, false);
+    });
+  });
+
+  function setNavActive(id){
+    document.querySelectorAll(".nav a.link").forEach(function(a){
+      a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+    });
+  }
+  function closePanel(id){
+    var p = panels[id]; if (!p) return;
+    p.sec.classList.remove("open");
+    p.toggle.setAttribute("aria-expanded", "false");
+    p.toggle.querySelector(".p-action").textContent = "Abrir";
+    /* Vídeo tocando num painel que fechou: pausa */
+    p.sec.querySelectorAll("video").forEach(function(v){ if (!v.paused) v.pause(); });
+  }
+  function openPanel(id, bringIntoView){
+    var p = panels[id]; if (!p) return;
+    panelIds.forEach(function(other){ if (other !== id) closePanel(other); });
+    var wasOpen = p.sec.classList.contains("open");
+    p.sec.classList.add("open");
+    p.toggle.setAttribute("aria-expanded", "true");
+    p.toggle.querySelector(".p-action").textContent = "Fechar";
+    setNavActive(id);
+    if (bringIntoView) {
+      var rect = p.toggle.getBoundingClientRect();
+      var headerH = 64;
+      var visible = rect.top >= headerH - 4 && rect.top < window.innerHeight - 140;
+      if (!visible) {
+        /* Espera a expansão terminar e só então ajusta o topo do painel
+           para a vista — deslocamento mínimo, sem rolar a página toda. */
+        setTimeout(function(){
+          var y = p.sec.getBoundingClientRect().top + window.scrollY - headerH - 6;
+          window.scrollTo({top: Math.max(0, y), behavior: reduced ? "auto" : "smooth"});
+        }, wasOpen ? 0 : 340);
+      }
+    }
+  }
+
+  /* Comandos de navegação: expandem o painel em vez de rolar a página */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(ev){
+      var id = a.getAttribute("href").slice(1);
+      if (id === "inicio") {
+        ev.preventDefault();
+        setNavActive("inicio");
+        window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
+        history.replaceState(null, "", "#inicio");
+        return;
+      }
+      if (!panels[id]) return;
+      ev.preventDefault();
+      openPanel(id, true);
+      history.replaceState(null, "", "#" + id);
+    });
+  });
+
+  /* Estado inicial: Projetos aberto (vende o trabalho de cara);
+     se a URL já traz uma seção, abre ela. */
+  var initial = (location.hash || "").slice(1);
+  if (panels[initial]) {
+    openPanel(initial, false);
+    setTimeout(function(){
+      var y = panels[initial].sec.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo(0, Math.max(0, y));
+    }, 60);
+  } else {
+    openPanel("projetos", false);
+  }
 
   /* Carta de contato */
   var nome = document.getElementById("fNome"),
