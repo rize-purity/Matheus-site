@@ -364,6 +364,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 .panel.open .panel-body{grid-template-rows:1fr;opacity:1;visibility:visible;
   transition:grid-template-rows .32s cubic-bezier(.2,.8,.25,1),opacity .26s ease}
 .panel-inner{overflow:hidden;min-height:0}
+.no-panel-anim .panel-body{transition:none!important}
 .panel-inner>.wrap{padding-bottom:64px}
 .band .panel-inner>.wrap{padding-bottom:0}
 #sobre .panel-inner>.wrap{padding-bottom:170px}
@@ -937,27 +938,45 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     /* Vídeo tocando num painel que fechou: pausa */
     p.sec.querySelectorAll("video").forEach(function(v){ if (!v.paused) v.pause(); });
   }
-  function openPanel(id, bringIntoView){
-    var p = panels[id]; if (!p) return;
-    panelIds.forEach(function(other){ if (other !== id) closePanel(other); });
-    var wasOpen = p.sec.classList.contains("open");
+  function markOpen(p){
     p.sec.classList.add("open");
     p.toggle.setAttribute("aria-expanded", "true");
     p.toggle.querySelector(".p-action").textContent = "Fechar";
+    /* Conteúdo do painel sempre visível ao expandir (sem depender do
+       observador de rolagem, que não dispara com o painel fechado) */
+    p.sec.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+  function openPanel(id, bringIntoView){
+    var p = panels[id]; if (!p) return;
     setNavActive(id);
-    if (bringIntoView) {
-      var rect = p.toggle.getBoundingClientRect();
-      var headerH = 64;
-      var visible = rect.top >= headerH - 4 && rect.top < window.innerHeight - 140;
-      if (!visible) {
-        /* Espera a expansão terminar e só então ajusta o topo do painel
-           para a vista — deslocamento mínimo, sem rolar a página toda. */
-        setTimeout(function(){
-          var y = p.sec.getBoundingClientRect().top + window.scrollY - headerH - 6;
-          window.scrollTo({top: Math.max(0, y), behavior: reduced ? "auto" : "smooth"});
-        }, wasOpen ? 0 : 340);
-      }
+    if (!bringIntoView) {
+      panelIds.forEach(function(other){ if (other !== id) closePanel(other); });
+      markOpen(p);
+      return;
     }
+    /* Comando de navegação: o painel tem que EXPANDIR NA VISTA do cliente,
+       focando só nele no momento. Antes, ele expandia fora da tela e a
+       página descia rolando depois — parecia que não tinha expandido.
+       Agora: fecha os outros na hora (sem animação, para a altura final
+       ser a real), posiciona o topo do painel logo abaixo do cabeçalho
+       instantaneamente e só então expande, na frente do cliente. */
+    var headerH = 64;
+    document.documentElement.classList.add("no-panel-anim");
+    panelIds.forEach(function(other){ if (other !== id) closePanel(other); });
+    var wasOpen = p.sec.classList.contains("open");
+    if (!wasOpen) p.sec.classList.remove("open");
+    void p.sec.offsetHeight; /* força o layout final antes de medir */
+    var y = p.sec.getBoundingClientRect().top + window.scrollY - headerH - 6;
+    var root = document.documentElement;
+    var prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, y));
+    root.style.scrollBehavior = prevBehavior;
+    document.documentElement.classList.remove("no-panel-anim");
+    if (wasOpen) { markOpen(p); return; }
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ markOpen(p); });
+    });
   }
 
   /* Comandos de navegação: expandem o painel em vez de rolar a página */
@@ -982,11 +1001,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
      se a URL já traz uma seção, abre ela. */
   var initial = (location.hash || "").slice(1);
   if (panels[initial]) {
-    openPanel(initial, false);
-    setTimeout(function(){
-      var y = panels[initial].sec.getBoundingClientRect().top + window.scrollY - 70;
-      window.scrollTo(0, Math.max(0, y));
-    }, 60);
+    openPanel(initial, true);
   } else {
     openPanel("projetos", false);
   }
