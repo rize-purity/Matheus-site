@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" href="assets/personagem-matheus.png" fetchpriority="high">
 <title>Matheus — Sites e vídeos que vendem</title>
 <meta name="description" content="Portfólio do Matheus: criação de sites, landing pages, vídeos motion graphics e Reels para empresas locais.">
 <style>
@@ -375,9 +376,69 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
   .panel-toggle .p-action{display:none}
   .panel-toggle .p-chev{width:38px;height:38px}
 }
+
+/* ===== Tela de boas-vindas (intro) ===== */
+html.intro-lock,html.intro-lock body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(820px 520px at 50% 36%,rgba(198,241,53,.14),transparent 64%),#0A0A0B;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  opacity:1;visibility:visible;transform:translate3d(0,0,0);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.25,1),visibility 0s linear .55s;
+  will-change:opacity,transform}
+.intro.leaving{opacity:0;visibility:hidden;transform:translate3d(0,-3.5%,0) scale(1.025);pointer-events:none}
+.intro.gone{display:none}
+.intro-inner{position:relative;text-align:center;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));
+  animation:introIn .7s cubic-bezier(.2,.8,.25,1) both}
+@keyframes introIn{from{opacity:0;transform:translate3d(0,26px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.intro-brand{font-size:12px;font-weight:900;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.intro-brand b{color:var(--lime)}
+.intro-character{position:relative;display:grid;place-items:center;margin:6px auto -8px}
+.intro-character::before{content:"";position:absolute;inset:6% 8% 0 8%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(198,241,53,.20),transparent 72%)}
+.intro-character::after{content:"";position:absolute;left:24%;right:24%;bottom:3%;height:30px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+.intro-character img{position:relative;height:min(46dvh,430px);width:auto;
+  animation:introFloat 2.6s ease-in-out infinite;
+  -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
+  mask-image:linear-gradient(to bottom,#000 82%,transparent 99%)}
+@keyframes introFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
+.intro h2{font-size:clamp(42px,9vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
+.intro h2 .hl{color:var(--lime)}
+.intro-sub{margin-top:12px;color:var(--muted);font-size:clamp(15px,2.6vw,19px);line-height:1.5}
+.intro-skip{margin-top:26px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(198,241,53,.55);
+  color:var(--text);background:rgba(22,24,29,.72);border-radius:999px;padding:11px 18px;
+  font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;min-height:44px;
+  transition:transform .12s ease,background-color .12s ease,color .12s ease}
+.intro-skip:active{transform:scale(.96);background:var(--lime);color:#0A0A0B}
+.intro-progress{width:min(220px,52vw);height:3px;border-radius:999px;background:rgba(245,245,240,.16);
+  margin:22px auto 0;overflow:hidden}
+.intro-progress i{display:block;height:100%;width:100%;background:var(--lime);border-radius:inherit;
+  transform-origin:left center;animation:introBar 1.65s linear both}
+@keyframes introBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:640px){.intro-character img{height:min(42dvh,380px)}}
+@media(prefers-reduced-motion:reduce){
+  .intro{transition:opacity .25s ease,visibility 0s linear .25s}
+  .intro.leaving{transform:none}
+  .intro-inner,.intro-character img,.intro-progress i{animation:none!important}
+}
 </style>
+<noscript><style>.intro{display:none!important}</style></noscript>
 </head>
 <body>
+
+<!-- Tela de boas-vindas: aparece só na entrada e abre sozinha -->
+<div class="intro" id="intro" role="dialog" aria-modal="false" aria-label="Seja bem-vindo ao portfólio do Matheus">
+  <div class="intro-inner">
+    <p class="intro-brand">Matheus <b>Cria &amp; Vende</b></p>
+    <div class="intro-character" aria-hidden="true">
+      <img src="assets/personagem-matheus.png" alt="" width="657" height="1120" fetchpriority="high" decoding="async">
+    </div>
+    <h2>Seja <span class="hl">bem-vindo</span></h2>
+    <p class="intro-sub">ao meu portfólio de sites e vídeos que vendem.</p>
+    <button class="intro-skip" id="introSkip" type="button">Entrar agora</button>
+    <div class="intro-progress" aria-hidden="true"><i></i></div>
+  </div>
+</div>
 
 <header id="header">
   <div class="wrap nav">
@@ -642,6 +703,36 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Tela de boas-vindas: abre sozinha; toque/clique/tecla pula na hora.
+     Só na entrada/recarregamento — cliques internos não repetem a intro. */
+  (function(){
+    var intro = document.getElementById("intro");
+    if (!intro) return;
+    var root = document.documentElement;
+    var done = false, timer = null, removeTimer = null;
+    root.classList.add("intro-lock");
+    function finish(){
+      if (done) return;
+      done = true;
+      if (timer) clearTimeout(timer);
+      intro.classList.add("leaving");
+      root.classList.remove("intro-lock");
+      intro.setAttribute("aria-hidden", "true");
+      removeTimer = setTimeout(function(){
+        intro.classList.add("gone");
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+      }, reduced ? 280 : 580);
+    }
+    intro.addEventListener("pointerdown", finish, {passive:true});
+    intro.addEventListener("click", finish);
+    document.addEventListener("keydown", function(e){
+      if (!done && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) finish();
+    });
+    /* ~1,65s de tela + 0,55s de abertura = ~2,2s no total.
+       Com "reduzir movimento": frase breve e abertura rápida. */
+    timer = setTimeout(finish, reduced ? 900 : 1650);
+  })();
 
   /* Cabeçalho */
   var header = document.getElementById("header");
