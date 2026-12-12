@@ -392,17 +392,15 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 @keyframes introIn{from{opacity:0;transform:translate3d(0,26px,0) scale(.985)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 .intro-brand{font-size:12px;font-weight:900;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
 .intro-brand b{color:var(--lime)}
-.intro-character{position:relative;display:grid;place-items:center;margin:6px auto -8px}
-.intro-character::before{content:"";position:absolute;inset:6% 8% 0 8%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(198,241,53,.20),transparent 72%)}
-.intro-character::after{content:"";position:absolute;left:24%;right:24%;bottom:3%;height:30px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
-.intro-character img{position:relative;height:min(46dvh,430px);width:auto;
-  animation:introFloat 2.6s ease-in-out infinite;
-  -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 99%);
-  mask-image:linear-gradient(to bottom,#000 82%,transparent 99%)}
-@keyframes introFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-9px,0)}}
-.intro h2{font-size:clamp(42px,9vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
+.intro-ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:34px auto 30px}
+.intro-ornament::before,.intro-ornament::after{content:"";width:min(92px,22vw);height:1px;border-radius:999px;
+  background:linear-gradient(to right,transparent,rgba(198,241,53,.75))}
+.intro-ornament::after{background:linear-gradient(to left,transparent,rgba(198,241,53,.75))}
+.intro-ornament i{width:12px;height:12px;border-radius:50%;background:var(--lime);
+  box-shadow:0 0 0 8px rgba(198,241,53,.12),0 0 34px rgba(198,241,53,.65);
+  animation:introPulse 2.2s ease-in-out infinite}
+@keyframes introPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.82}}
+.intro h2{font-size:clamp(48px,10vw,96px);line-height:.98;letter-spacing:-.035em;font-weight:900;text-transform:uppercase}
 .intro h2 .hl{color:var(--lime)}
 .intro-sub{margin-top:12px;color:var(--muted);font-size:clamp(15px,2.6vw,19px);line-height:1.5}
 .intro-skip{margin-top:26px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(198,241,53,.55);
@@ -413,13 +411,12 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 .intro-progress{width:min(220px,52vw);height:3px;border-radius:999px;background:rgba(245,245,240,.16);
   margin:22px auto 0;overflow:hidden}
 .intro-progress i{display:block;height:100%;width:100%;background:var(--lime);border-radius:inherit;
-  transform-origin:left center;animation:introBar 1.65s linear both}
+  transform-origin:left center;animation:introBar 2.95s linear both}
 @keyframes introBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(max-width:640px){.intro-character img{height:min(42dvh,380px)}}
 @media(prefers-reduced-motion:reduce){
   .intro{transition:opacity .25s ease,visibility 0s linear .25s}
   .intro.leaving{transform:none}
-  .intro-inner,.intro-character img,.intro-progress i{animation:none!important}
+  .intro-inner,.intro-ornament i,.intro-progress i{animation:none!important}
 }
 </style>
 <noscript><style>.intro{display:none!important}</style></noscript>
@@ -430,9 +427,7 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
 <div class="intro" id="intro" role="dialog" aria-modal="false" aria-label="Seja bem-vindo ao portfólio do Matheus">
   <div class="intro-inner">
     <p class="intro-brand">Matheus <b>Cria &amp; Vende</b></p>
-    <div class="intro-character" aria-hidden="true">
-      <img src="assets/personagem-matheus.png" alt="" width="657" height="1120" fetchpriority="high" decoding="async">
-    </div>
+    <div class="intro-ornament" aria-hidden="true"><i></i></div>
     <h2>Seja <span class="hl">bem-vindo</span></h2>
     <p class="intro-sub">ao meu portfólio de sites e vídeos que vendem.</p>
     <button class="intro-skip" id="introSkip" type="button">Entrar agora</button>
@@ -729,9 +724,9 @@ html.intro-lock,html.intro-lock body{overflow:hidden}
     document.addEventListener("keydown", function(e){
       if (!done && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) finish();
     });
-    /* ~1,65s de tela + 0,55s de abertura = ~2,2s no total.
+    /* ~2,95s de tela + 0,55s de abertura = ~3,5s no total.
        Com "reduzir movimento": frase breve e abertura rápida. */
-    timer = setTimeout(finish, reduced ? 900 : 1650);
+    timer = setTimeout(finish, reduced ? 900 : 2950);
   })();
 
   /* Cabeçalho */
