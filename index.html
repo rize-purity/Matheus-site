@@ -27,24 +27,39 @@ section{scroll-margin-top:calc(var(--header-h) + 10px)}
 .wrap{width:min(1240px,100% - 40px);margin-inline:auto}
 ::selection{background:var(--lime);color:#0A0A0B}
 
+/* Resposta instantânea ao toque/clique */
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button,input,select,textarea,label,video,.btn,.card,.featured,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a,button{-webkit-touch-callout:none}
+.btn,.nav a.link,.logo,.featured,.card .thumb-link{transition:transform .12s ease,background-color .12s ease,color .12s ease,border-color .12s ease,opacity .12s ease}
+.btn:active{transform:scale(.96)!important;opacity:.88}
+.btn.solid:active,.btn.dark:active{background:var(--lime-dark)}
+.nav a.link:active,.logo:active{color:var(--lime);opacity:.75}
+.featured:active{transform:scale(.985);border-color:rgba(198,241,53,.8)}
+.card .thumb-link:active,.gallery figure:active{opacity:.82}
+.card:active{border-color:rgba(198,241,53,.75)}
+.chip:active{transform:scale(1.04)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
 /* ===== Cabeçalho fixo ===== */
 header{position:fixed;inset:0 0 auto 0;height:var(--header-h);z-index:60;
   background:rgba(10,10,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  border-bottom:1px solid transparent;transition:border-color .15s,background .15s}
 header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .nav{height:100%;display:flex;align-items:center;gap:18px}
 .nav .links{display:flex;gap:26px;flex:1}
 .nav .links.right{justify-content:flex-end}
 .nav a.link{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  padding:10px 2px;transition:color .25s;white-space:nowrap}
+  padding:10px 2px;transition:color .12s;white-space:nowrap}
 .nav a.link:hover,.nav a.link.active{color:var(--lime)}
 .logo{font-size:22px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding:8px 4px}
 .logo span{color:var(--lime)}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;
   font-size:14px;padding:11px 18px;border:1px solid var(--line);background:transparent;color:var(--text);
-  transition:transform .25s,background .25s,color .25s,border-color .25s;min-height:44px}
+  transition:transform .12s,background .12s,color .12s,border-color .12s;min-height:44px}
 .btn .arr{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
-  background:var(--lime);color:#0A0A0B;transition:transform .25s}
+  background:var(--lime);color:#0A0A0B;transition:transform .12s}
 .arr svg{width:13px;height:13px;display:block}
 .btn:hover{border-color:var(--lime);transform:translateY(-2px)}
 .btn:hover .arr{transform:rotate(45deg)}
@@ -91,7 +106,7 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .hero-side{display:flex;flex-direction:column;gap:18px;align-items:flex-end;padding-bottom:6px}
 .featured{width:min(330px,100%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;transition:transform .3s,border-color .3s}
+  overflow:hidden;transition:transform .15s,border-color .15s}
 .featured:hover{transform:translateY(-4px) rotate(-.5deg);border-color:rgba(198,241,53,.55)}
 .featured img{aspect-ratio:16/9.4;object-fit:cover;width:100%}
 .featured .f-body{display:flex;align-items:center;gap:10px;padding:13px 16px;font-size:13.5px}
@@ -139,7 +154,7 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .sec-head h2{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.03em;line-height:1.02;text-transform:uppercase;font-weight:900}
 .sec-head h2 .thin{color:transparent;-webkit-text-stroke:1.6px var(--text)}
 .sec-sub{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:640px;margin-bottom:44px}
-.reveal{transform:translateY(18px);transition:transform .7s ease}
+.reveal{transform:translateY(18px);transition:transform .4s ease}
 .reveal.in{transform:none}
 
 /* Sobre */
@@ -176,7 +191,7 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .band .sec-sub{color:rgba(10,10,11,.72)}
 .projects{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding-bottom:70px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-  display:flex;flex-direction:column;transition:transform .3s,border-color .3s;color:var(--text)}
+  display:flex;flex-direction:column;transition:transform .15s,border-color .15s;color:var(--text)}
 .card:hover{transform:translateY(-5px);border-color:rgba(198,241,53,.6)}
 .browser{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--surface2)}
 .browser i{width:10px;height:10px;border-radius:50%;background:#3A3E47}
@@ -226,13 +241,13 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .sec-num svg{width:18px;height:18px;display:block}
 .chip{position:absolute;padding:11px 18px;border-radius:999px;font-weight:900;font-size:14.5px;white-space:nowrap;
   cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;box-shadow:0 12px 26px rgba(0,0,0,.4);
-  transition:box-shadow .2s;min-height:44px;display:flex;align-items:center}
+  transition:box-shadow .1s;min-height:44px;display:flex;align-items:center}
 .chip:active{cursor:grabbing;box-shadow:0 18px 34px rgba(0,0,0,.55)}
 .chip.lime{background:var(--lime);color:#0A0A0B}
 .chip.dark{background:var(--surface2);color:var(--text);border:1px solid rgba(245,245,240,.28)}
 .chip.light{background:var(--text);color:#0A0A0B}
 .service{display:grid;grid-template-columns:84px 1fr 1.1fr auto;gap:26px;align-items:center;
-  padding:34px 6px;border-top:1px solid var(--line);transition:background .3s,padding .3s}
+  padding:34px 6px;border-top:1px solid var(--line);transition:background .15s}
 .service:last-child{border-bottom:1px solid var(--line)}
 .service:hover{background:rgba(198,241,53,.045)}
 .service .n{font-size:15px;font-weight:900;color:var(--lime);letter-spacing:.16em}
@@ -312,7 +327,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 .sheet .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   transform:translate(-50%,80px);background:var(--lime);color:#0A0A0B;font-weight:900;font-size:14.5px;
-  padding:14px 22px;border-radius:999px;z-index:90;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  padding:14px 22px;border-radius:999px;z-index:90;transition:transform .22s cubic-bezier(.2,.9,.3,1.1);box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .toast.show{transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -356,11 +371,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
         </div>
       </div>
       <div class="character">
-        <img src="assets/personagem-matheus.png" alt="Personagem 3D do Matheus, de camisa polo preta e braços cruzados, olhando direto para a câmera" width="657" height="1120">
+        <img fetchpriority="high" decoding="async" src="assets/personagem-matheus.png" alt="Personagem 3D do Matheus, de camisa polo preta e braços cruzados, olhando direto para a câmera" width="657" height="1120">
       </div>
       <div class="hero-side">
         <a class="featured" href="#projetos">
-          <img src="assets/projeto-sonho-meu-site.jpg" alt="Quarto com colchão do projeto Sonho Meu">
+          <img width="1280" height="752" decoding="async" src="assets/projeto-sonho-meu-site.jpg" alt="Quarto com colchão do projeto Sonho Meu">
           <span class="f-body">
             <span><b>Projeto em destaque</b><small>Sonho Meu Colchões · site + vídeo + Reels</small></span>
             <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></span>
@@ -411,7 +426,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
       <article class="card reveal">
         <div class="browser"><i></i><i></i><i></i><span class="url">Sonho Meu Colchões e Acessórios</span></div>
         <a class="thumb-link" href="https://muse.ai/s/landing-page-loja-sonho-meu-xwu6xjxxxtoxdmuc/8CxjOnKFu9Zcz7_3EHS19qyCYpPAjE9UBG2Rc5qMUvo" target="_blank" rel="noopener" aria-label="Abrir o site do projeto Sonho Meu em nova aba">
-          <img class="thumb" src="assets/projeto-sonho-meu-site.jpg" alt="Página inicial do site da Sonho Meu, com cama e colchão em quarto iluminado">
+          <img class="thumb" width="1280" height="768" decoding="async" loading="lazy" src="assets/projeto-sonho-meu-site.jpg" alt="Página inicial do site da Sonho Meu, com cama e colchão em quarto iluminado">
         </a>
         <div class="card-body">
           <h3>Sonho Meu</h3>
@@ -588,7 +603,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
 
   /* Cabeçalho */
   var header = document.getElementById("header");
-  function onScroll(){ header.classList.toggle("scrolled", window.scrollY > 24); }
+  var scrollTicking = false;
+  function onScroll(){
+    if (scrollTicking) return; scrollTicking = true;
+    requestAnimationFrame(function(){
+      header.classList.toggle("scrolled", window.scrollY > 24);
+      scrollTicking = false;
+    });
+  }
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
   /* Faixa rolando */
@@ -606,7 +628,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px}
     ["assets/galeria-quiz.jpg","Quiz — o colchão ideal para cada pessoa"]
   ];
   var g = shots.map(function(s){
-    return '<figure><img src="'+s[0]+'" alt="'+s[1]+'" loading="lazy"><figcaption>'+s[1]+"</figcaption></figure>";
+    return '<figure><img src="'+s[0]+'" alt="'+s[1]+'" loading="lazy" decoding="async" width="680" height="424"><figcaption>'+s[1]+"</figcaption></figure>";
   }).join("");
   document.getElementById("galleryTrack").innerHTML = g + g;
 
