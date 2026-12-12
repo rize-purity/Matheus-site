@@ -287,7 +287,7 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(10,10,11,.9)}
 .letter .to{display:block;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
   color:#6B6F76;line-height:1.7;padding-right:112px}
 .letter h2{font-size:clamp(30px,5vw,52px);font-weight:900;letter-spacing:-.025em;line-height:1.05;margin:16px 0 8px;max-width:12ch}
-.letter .intro{color:#4A4E56;line-height:1.65;font-size:16px;max-width:520px}
+.letter .letter-intro{color:#4A4E56;line-height:1.65;font-size:16px;max-width:520px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
 .field label{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6B6F76;margin-bottom:8px}
 .field input,.field select{width:100%;background:transparent;border:none;border-bottom:2px solid #C9CBC2;
@@ -662,14 +662,14 @@ html.intro-page-enter body>.band,html.intro-page-enter body>footer{
       <span class="to">Para: Matheus · Criação de sites e vídeos</span>
       <span class="stamp">Assinar<br>e enviar</span>
       <h2>Agora é a sua vez de escrever</h2>
-      <p class="intro">Conte rapidinho quem você é e o que a sua empresa precisa. Sem compromisso: a conversa começa por aqui.</p>
+      <p class="letter-intro">Conte rapidinho quem você é e o que a sua empresa precisa. Sem compromisso: a conversa começa por aqui.</p>
       <div class="fields">
         <div class="field"><label for="fNome">Seu nome</label>
-          <input id="fNome" type="text" placeholder="Ex.: Ana" autocomplete="name"></div>
+          <input id="fNome" name="nome" type="text" placeholder="Ex.: Ana" autocomplete="name"></div>
         <div class="field"><label for="fEmpresa">Sua empresa</label>
-          <input id="fEmpresa" type="text" placeholder="Ex.: Loja da Ana" autocomplete="organization"></div>
+          <input id="fEmpresa" name="empresa" type="text" placeholder="Ex.: Loja da Ana" autocomplete="organization"></div>
         <div class="field full"><label for="fServico">O que você precisa?</label>
-          <select id="fServico">
+          <select id="fServico" name="servico">
             <option>Um site / landing page</option>
             <option>Um vídeo motion graphics</option>
             <option>Um Reels para Instagram</option>
@@ -710,7 +710,7 @@ html.intro-page-enter body>.band,html.intro-page-enter body>footer{
     </div>
   </div>
 </div>
-<div class="toast" id="toast">Mensagem copiada</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Mensagem copiada</div>
 
 <script>
 (function(){
@@ -1084,6 +1084,10 @@ html.intro-page-enter body>.band,html.intro-page-enter body>footer{
     var wasOpen = p.sec.classList.contains("open");
     if (!wasOpen) p.sec.classList.remove("open");
     void p.sec.offsetHeight; /* força o layout final antes de medir */
+    /* Espaço temporário no fim da página: sem ele, o navegador limita a
+       rolagem (painel ainda fechado = página curta) e o painel expandia
+       abaixo da vista, principalmente o Contato, que é o último. */
+    document.body.style.paddingBottom = "70vh";
     var y = p.sec.getBoundingClientRect().top + window.scrollY - headerH - 6;
     var root = document.documentElement;
     var prevBehavior = root.style.scrollBehavior;
@@ -1091,9 +1095,12 @@ html.intro-page-enter body>.band,html.intro-page-enter body>footer{
     window.scrollTo(0, Math.max(0, y));
     root.style.scrollBehavior = prevBehavior;
     document.documentElement.classList.remove("no-panel-anim");
-    if (wasOpen) { markOpen(p); return; }
+    if (wasOpen) { markOpen(p); document.body.style.paddingBottom = ""; return; }
     requestAnimationFrame(function(){
-      requestAnimationFrame(function(){ markOpen(p); });
+      requestAnimationFrame(function(){
+        markOpen(p);
+        setTimeout(function(){ document.body.style.paddingBottom = ""; }, 420);
+      });
     });
   }
 
